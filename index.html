@@ -35,9 +35,7 @@ p{margin:0 0 .85em}
 .navlinks{display:flex;align-items:center;gap:2px}
 .navlinks a{color:#fff;text-decoration:none;font-weight:500;font-size:16px;padding:0 14px;min-height:44px;display:inline-flex;align-items:center}
 .navlinks a:hover{background:rgba(255,255,255,.14)}
-.navlinks a.cv{background:var(--hi);color:#111;font-weight:600;margin-left:8px}
-.navlinks a.cv:hover{background:#fff176}
-@media(max-width:620px){.brand{display:none}.bar .wrap{justify-content:center;min-height:54px}.navlinks{width:100%;justify-content:space-between}.navlinks a{padding:0 8px;font-size:15px}.navlinks a.cv{margin-left:0}}
+@media(max-width:620px){.brand{display:none}.bar .wrap{justify-content:center;min-height:54px}.navlinks{width:100%;justify-content:space-between}.navlinks a{padding:0 8px;font-size:15px}}
 
 #top{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(32px,5vw,56px);border-bottom:1px solid var(--line)}
 .portrait{position:relative;aspect-ratio:4/5;background:var(--plane);border:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:14px}
@@ -86,7 +84,8 @@ p{margin:0 0 .85em}
     <div class="contact">
       <div class="ci"><small>Email · click to copy</small><button type="button" class="copy" data-copy="dharmik.p45@icloud.com">dharmik.p45@icloud.com</button></div>
       <div class="ci"><small>Phone · click to copy</small><button type="button" class="copy" data-copy="832-910-6122">(832) 910-6122</button></div>
-      <div class="ci"><small>Location</small><span>College Station, TX</span></div>
+      <div class="ci"><small>School location</small><span>College Station, TX</span></div>
+      <div class="ci"><small>Home location</small><span>Houston, TX</span></div>
       <div class="btns">
         <!-- CV: put the PDF next to this file as resume.pdf, or change the href here and in the bar and contact section. -->
         <a class="cvbtn" href="resume.pdf">CV</a>
@@ -99,7 +98,6 @@ p{margin:0 0 .85em}
 <style>
 #research{padding-top:clamp(40px,6vw,72px)}
 .proj{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(22px,4vw,52px);padding:clamp(28px,4.5vw,52px) 0;border-top:1px solid var(--line);align-items:start}
-.proj:first-of-type{border-top:0;padding-top:8px}
 .media{display:grid;gap:14px}
 .media.narrow{max-width:420px}
 @media(min-width:821px){.media{position:sticky;top:86px}}
@@ -116,6 +114,10 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
 .speed button:hover{border-color:var(--ink)}
 .speed button[aria-pressed=true]{background:var(--hi);color:#111;border-color:#111}
 .poster img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.grp{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;border-top:2px solid var(--ink);padding-top:14px;margin-top:clamp(28px,4vw,44px)}
+.grp h3{font-size:clamp(20px,2.4vw,24px);margin:0}
+.grp span{font-size:14px;color:var(--mute)}
+.grp + .proj{border-top:0;padding-top:clamp(18px,3vw,28px)}
 .other{border-top:1px solid var(--line);padding:clamp(24px,4vw,40px) 0 0}
 .other h3{font-size:20px;margin-bottom:8px}
 .other p{max-width:72ch}
@@ -124,7 +126,9 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
 <main>
 <section id="research" class="wrap" aria-labelledby="research-h">
   <h2 class="sec-title" id="research-h">Research and projects</h2>
-  <p class="sec-sub">Each clip is next to an explanation of what's in it and how it was done.</p>
+  <p class="sec-sub" style="margin-bottom:0">Each clip is next to an explanation of what's in it and how it was done.</p>
+
+  <div class="grp"><h3>Graduate research</h3><span>M.S., Texas A&amp;M · 2026 – present</span></div>
 
   <article class="proj" id="bis-vla">
     <div class="media">
@@ -166,6 +170,8 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
     </div>
   </article>
 
+  <div class="grp"><h3>Undergraduate research and projects</h3><span>B.S., Texas A&amp;M · 2022 – 2026</span></div>
+
   <article class="proj" id="angel">
     <div class="media">
       <figure>
@@ -174,7 +180,7 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
       </figure>
     </div>
     <div>
-      <p class="meta">Undergraduate research · Control &amp; Robotics Lab · May 2025 – Mar 2026 · first author</p>
+      <p class="meta">Control &amp; Robotics Lab · May 2025 – Mar 2026 · first author</p>
       <h3>ANGEL: a soft gripper that closes like a drawstring bag</h3>
       <p><b>What you're seeing.</b> The gripper is mounted on a Franka arm and picks an artificial strawberry off a vine. The arm lines the gripper up under the fruit, the gripper closes around it, and the arm pulls down to detach it.</p>
       <p><b>How it works.</b> Rigid fingers press on a few small spots, which is how soft fruit gets bruised. ANGEL uses two 3D-printed TPU pockets with steel cables threaded through them. Two Dynamixel motors pull the cables and cinch the pockets around the fruit, the way a drawstring closes a bag, so the pressure is spread over the surface. There are no tactile sensors. Each motor runs in current-control mode at a 100&nbsp;mA setpoint: it turns until the fruit pushes back, then holds a steady grip, so the setpoint sets the grip strength. In this demo the arm follows a few hand-picked waypoints; the grasp itself runs on its own.</p>
@@ -219,7 +225,7 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
   </article>
 
   <div class="other">
-    <h3>Also</h3>
+    <h3>Summer research internship</h3>
     <p><b>Robotics research intern, SysIDEA Lab, IIT Gandhinagar</b> (May – Jul 2024). I generalized a PPO reinforcement-learning policy for the LEAP robotic hand so it could rotate novel, irregular objects in hand.</p>
   </div>
 </section>
@@ -262,7 +268,8 @@ footer.wrap{padding-bottom:48px;font-size:13.5px;color:var(--mute)}
     <div><dt>Email · click to copy</dt><dd><button type="button" class="copy" data-copy="dharmik.p45@icloud.com">dharmik.p45@icloud.com</button></dd></div>
     <div><dt>Phone · click to copy</dt><dd><button type="button" class="copy" data-copy="832-910-6122">(832) 910-6122</button></dd></div>
     <div><dt>Lab</dt><dd>Control &amp; Robotics Lab, J. Mike Walker '66 Department of Mechanical Engineering, Texas A&amp;M</dd></div>
-    <div><dt>Location</dt><dd>College Station, TX</dd></div>
+    <div><dt>School location</dt><dd>College Station, TX</dd></div>
+    <div><dt>Home location</dt><dd>Houston, TX</dd></div>
     <div><dt>CV</dt><dd><a href="resume.pdf">Download CV (PDF)</a></dd></div>
     <!-- Add more as needed, for example:
     <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/YOUR-HANDLE">linkedin.com/in/YOUR-HANDLE</a></dd></div>
@@ -280,9 +287,7 @@ footer.wrap{padding-bottom:48px;font-size:13.5px;color:var(--mute)}
     ['MEEN 702','Adaptive Control of Mechanical Systems','Spring 2027',true,'Lyapunov stability; model-following control; disturbance-accommodating control; passive systems; direct adaptive control'],
     ['MEEN 655','Design of Nonlinear Control Systems','Fall 2026',false,'Controller design for nonlinear and uncertain mechanical systems; Lyapunov stability; feedback linearization; sliding mode control; backstepping'],
     ['MEEN 612','Mechanics of Robot Manipulators','Fall 2026',false,'Forward, inverse, and differential kinematics; path and motion planning; manipulator dynamics; PD/PID and computed-torque control; robust and adaptive control'],
-    ['MATH 614','Dynamical Systems','Fall 2026',false,'Discrete- and continuous-time dynamical systems; Poincaré maps; symbolic dynamics; chaos; attractors; fractals'],
-    ['MEEN 651','Control System Design','Spring 2026',false,'Frequency-domain SISO design; sensitivity reduction; Kalman filter; LQG/LTR; sampled-data systems; describing functions and relay control'],
-    ['ECEN 605','Linear Multivariable Systems','Fall 2025',false,'Classical and state-space control; pole placement; tracking and disturbance rejection; Nyquist criterion and stability margins; multivariable systems; the servomechanism problem; LQ optimal control']
+    ['MEEN 651','Control System Design','Spring 2026',false,'Frequency-domain SISO design; sensitivity reduction; Kalman filter; LQG/LTR; sampled-data systems; describing functions and relay control']
   ];
   const ugrad=[
     ['CSCE 452','Robotics and Spatial Intelligence','Fall 2025',false,'Configuration space; path planning and obstacle avoidance; potential fields; grasping and manipulation; planning under uncertainty'],
