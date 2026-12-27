@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dharmik Patel</title>
+<meta name="claude:search" content="A graduate student's personal website in robotics and controls. Each project pairs a looping video with a plain explanation of what the video shows and how the work was done, followed by a coursework list with topics and a contact section. Clean white page with black type, like an academic homepage or portfolio.">
+<meta name="description" content="Dharmik Patel: M.S. student in Mechanical Engineering at Texas A&M working on contact-rich robot manipulation and control.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#141414,#ececea);--mute:light-dark(#5e5e5a,#a5a5a0);--line:light-dark(#dcdcd8,#383835);--plane:light-dark(#efefec,#242422);--hi:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:clamp(18px,4vw,40px)}
+h1,h2,h3{font-weight:500;letter-spacing:-.01em;line-height:1.1;margin:0}
+p{margin:0 0 .85em}
+.sec-title{font-size:clamp(26px,3.4vw,34px);margin:0 0 6px}
+.sec-sub{color:var(--mute);margin:0 0 clamp(20px,3vw,32px);max-width:62ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.wrap{padding-top:clamp(48px,8vw,96px);padding-bottom:clamp(32px,5vw,56px)}
+header h1{font-size:clamp(38px,6vw,56px)}
+.role{color:var(--mute);margin:10px 0 0;font-size:17px}
+.intro{font-size:clamp(17px,1.9vw,19px);max-width:60ch;margin:22px 0 24px}
+.links{display:flex;flex-wrap:wrap;gap:10px 12px;margin:0;padding:0;list-style:none}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);text-decoration:none;font-weight:500}
+.links a:hover{border-color:var(--ink)}
+.links a.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav.top{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;flex-wrap:wrap;gap:4px 28px;padding-block:12px;font-size:15px}
+nav.top a{text-decoration:none;color:var(--mute)}nav.top a:hover{color:var(--ink)}
+</style>
+<header class="wrap">
+  <h1>Dharmik Patel</h1>
+  <p class="role">M.S. student, Mechanical Engineering, Texas A&amp;M University</p>
+  <p class="intro">I work on robot manipulation where contact matters: getting robots to use what they feel, not only what they see, when they grasp, push, or screw things together. I'm advised by Dr.&nbsp;Minghui Zheng in the Control &amp; Robotics Lab. I came in from computer engineering (B.S., Texas A&amp;M, 2026), and my graduate coursework has been mostly control theory and robot mechanics. I'm looking for summer 2027 internships in robotics, controls, and GNC.</p>
+  <ul class="links">
+    <!-- Put your resume PDF next to this file as resume.pdf, or change the href. -->
+    <li><a class="main" href="resume.pdf">Resume (PDF)</a></li>
+    <li><a href="mailto:dharmik.p45@icloud.com">Email</a></li>
+    <li><a href="https://arxiv.org/abs/2510.18127">ANGEL paper</a></li>
+  </ul>
+</header>
+<nav class="top" aria-label="Sections"><div class="wrap"><a href="#research">Research and projects</a><a href="#coursework">Coursework</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+#research{padding-top:clamp(40px,6vw,72px)}
+.proj{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(22px,4vw,52px);padding:clamp(28px,4.5vw,52px) 0;border-top:1px solid var(--line);align-items:start}
+.proj:first-of-type{border-top:0;padding-top:8px}
+.media{display:grid;gap:14px}
+.media.narrow{max-width:420px}
+@media(min-width:821px){.media{position:sticky;top:24px}}
+figure{margin:0}
+video{display:block;width:100%;height:auto;background:var(--plane);cursor:pointer}
+figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
+.meta{font-size:14px;color:var(--mute);margin:0 0 8px}
+.proj h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:16px}
+.proj b{font-weight:600}
+.stat{background:var(--hi);color:#111;padding:0 .2em}
+.more{font-size:15px;margin-top:4px}
+.speed{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--mute)}
+.speed button{font:inherit;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--line);min-width:52px;min-height:44px;padding:0 12px;cursor:pointer}
+.speed button:hover{border-color:var(--ink)}
+.speed button[aria-pressed=true]{background:var(--hi);color:#111;border-color:#111}
+.poster img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.other{border-top:1px solid var(--line);padding:clamp(24px,4vw,40px) 0 0}
+.other h3{font-size:20px;margin-bottom:8px}
+.other p{max-width:72ch}
+@media(max-width:820px){.proj{grid-template-columns:minmax(0,1fr)}.media.narrow{max-width:380px}}
+</style>
+<main>
+<section id="research" class="wrap" aria-labelledby="research-h">
+  <h2 class="sec-title" id="research-h">Research and projects</h2>
+  <p class="sec-sub">Each clip is next to an explanation of what's in it and how it was done.</p>
+
+  <article class="proj" id="bis-vla">
+    <div class="media">
+      <figure>
+        <video id="bulb" src="media/lightbulb.mp4" poster="media/lightbulb.jpg" muted loop playsinline controls preload="metadata" aria-label="Two robot arms pick up a lamp socket and a bulb and screw the bulb in"></video>
+        <div class="speed" role="group" aria-label="Playback speed">
+          <span>Speed</span>
+          <button type="button" data-rate="1" aria-pressed="false">1×</button>
+          <button type="button" data-rate="2" aria-pressed="false">2×</button>
+          <button type="button" data-rate="4" aria-pressed="false">4×</button>
+          <button type="button" data-rate="6" aria-pressed="true">6×</button>
+        </div>
+        <figcaption>The full run is about 2.5 minutes at 1×. It starts at 6×.</figcaption>
+      </figure>
+    </div>
+    <div>
+      <p class="meta">BIS-VLA · Control &amp; Robotics Lab · Jun – Sep 2026</p>
+      <h3>Screwing in a lightbulb with two arms and a force-aware VLA</h3>
+      <p><b>What you're seeing.</b> Two Franka Research 3 arms split the job. The left arm picks up a lamp socket and holds it steady. The right arm picks the bulb up off its foam pad, lines it up over the socket, and screws it in. A Franka wrist can't keep spinning in one direction, so screwing is a cycle of grip, twist, let go, and regrip. Once the bulb is seated, the left arm sets the lamp down.</p>
+      <p><b>Why force.</b> Lining the bulb up over the socket is mostly a vision problem. Getting the threads to catch, and knowing when to stop turning, is mostly a force problem: on camera, a bulb that has caught the thread looks almost the same as one that's just resting on top. The project was about giving a vision-language-action (VLA) model a sense of the forces at each wrist.</p>
+      <p><b>What I built.</b> I set up force-feedback teleoperation for both arms, so I could drive them through leader arms and feel contact as I worked, plus a logging pipeline that records camera, joint, and force data in sync. With it I collected 400 demonstrations over four contact-rich tasks. The model starts from π0.5, a pretrained VLA, which stays frozen. I added a module that takes each arm's recent force and joint history, encodes it with a small transformer, and uses that to condition π0.5's actions. Ablations varied how much history it sees, whether the two arms' signals are coupled, and a transformer versus an MLP encoder.</p>
+      <p><b>How it did.</b> In 30 real-robot trials each, π0.5 alone succeeded once and the force-aware model succeeded 7 times, going from 3.3% to <span class="stat">23.3%</span>. The clearest change was in runs that aligned the bulb but stopped turning too early: 8 of 30 for the baseline, 4 of 30 with force. The most common remaining failure was misalignment at the start (12 of 30), which force doesn't help with. That's far from solved, and I'd treat 30 trials as a first signal rather than a final number.</p>
+    </div>
+  </article>
+
+  <article class="proj" id="world-model">
+    <div class="media narrow">
+      <figure>
+        <video src="media/world_model.mp4" poster="media/world_model.jpg" muted loop playsinline preload="metadata" aria-label="Real robot episode on top, model-generated frames of the same episode below"></video>
+        <figcaption>Top: real camera. Bottom: generated by the model from the same actions.</figcaption>
+      </figure>
+    </div>
+    <div>
+      <p class="meta">Control &amp; Robotics Lab · Oct – Nov 2026</p>
+      <h3>A video world model that also predicts contact force</h3>
+      <p><b>What you're seeing.</b> A Franka arm pushes a small box against a larger one and uses it as a wall to tip the small box up onto its edge. The top half is the real recording. The bottom half was generated by the model: it's given the first frames and the actions the robot is about to take, and it imagines how the episode plays out.</p>
+      <p><b>What I did.</b> World models like this let you test a robot policy in imagination instead of on hardware. The gap for contact-rich tasks is that video alone doesn't tell you how hard the robot is pushing. I started from Ctrl-World, a pretrained action-conditioned video world model, and extended it to also generate the robot's future force/torque readings and poses, as extra tokens in the same diffusion process as the video frames. How those tokens should interact with the video wasn't obvious, so I ran a factorial study over dozens of training runs, varying how the video, force, and pose tokens are processed.</p>
+      <p><b>How it did.</b> On a 104-episode real-robot dataset, the best version predicts contact force to <span class="stat">1.7&nbsp;N</span> RMSE and torque to 0.36&nbsp;N·m. Its video also came out slightly better than the same model trained on vision alone, so adding force didn't cost image quality.</p>
+    </div>
+  </article>
+
+  <article class="proj" id="angel">
+    <div class="media">
+      <figure>
+        <video src="media/angel.mp4" poster="media/angel.jpg" muted loop playsinline preload="metadata" aria-label="Soft gripper on a robot arm aligning with, grasping and detaching an artificial strawberry"></video>
+        <figcaption>Align, grasp, retract. The inset shows the grasp up close.</figcaption>
+      </figure>
+    </div>
+    <div>
+      <p class="meta">Undergraduate research · Control &amp; Robotics Lab · May 2025 – Mar 2026 · first author</p>
+      <h3>ANGEL: a soft gripper that closes like a drawstring bag</h3>
+      <p><b>What you're seeing.</b> The gripper is mounted on a Franka arm and picks an artificial strawberry off a vine. The arm lines the gripper up under the fruit, the gripper closes around it, and the arm pulls down to detach it.</p>
+      <p><b>How it works.</b> Rigid fingers press on a few small spots, which is how soft fruit gets bruised. ANGEL uses two 3D-printed TPU pockets with steel cables threaded through them. Two Dynamixel motors pull the cables and cinch the pockets around the fruit, the way a drawstring closes a bag, so the pressure is spread over the surface. There are no tactile sensors. Each motor runs in current-control mode at a 100&nbsp;mA setpoint: it turns until the fruit pushes back, then holds a steady grip, so the setpoint sets the grip strength. In this demo the arm follows a few hand-picked waypoints; the grasp itself runs on its own.</p>
+      <p><b>How it did.</b> In harvesting tests on tomatoes within the gripper's size range, none were damaged at harvest and fewer than 9% showed minor bruising after five days. Actuation draws at most 0.1&nbsp;W.</p>
+      <p class="more"><a href="https://arxiv.org/abs/2510.18127">Paper on arXiv (2510.18127)</a> · submitted for publication at IEEE/ASME AIM 2027</p>
+    </div>
+  </article>
+
+  <article class="proj" id="lab-arm">
+    <div class="media">
+      <figure>
+        <video src="media/lab_arm.mp4" poster="media/lab_arm.jpg" muted loop playsinline preload="metadata" aria-label="Student teleoperating a robot arm through a small leader arm to pick up and pour from a beaker"></video>
+        <figcaption>Teleoperated beaker pick-and-pour.</figcaption>
+      </figure>
+      <figure class="poster">
+        <a href="media/larm_poster.jpg" target="_blank" rel="noopener"><img src="media/larm_poster.jpg" alt="LARM project poster: background, goals, joints and links, end effectors, electrical design, and teleoperation" loading="lazy" width="2400" height="1800"></a>
+        <figcaption>Project poster. Open it full size for the details.</figcaption>
+      </figure>
+    </div>
+    <div>
+      <p class="meta">Project lead, 14-person student team · TURTLE Lab, Texas A&amp;M · Sep 2024 – May 2026</p>
+      <h3>LARM: a low-cost lab-assisting robot arm</h3>
+      <p><b>What you're seeing.</b> I'm at the table teleoperating the arm. The small arm in front of me is a scaled-down, kinematically matched copy of the robot. As I move it, the full-size arm follows, picks up a 3D-printed beaker, and pours from it.</p>
+      <p><b>How it works.</b> Robot arms are expensive for wet-lab and medical work, so we set out to build an inexpensive 6-DOF arm that could handle chemicals and give injections, with targets of at least 60&nbsp;cm reach and 1&nbsp;kg payload. Three high-torque steppers with closed-loop drivers move the large joints. A belt drive inside the first link powers the elbow, and the second link is curved so the wrist stays centered over the base's rotation axis. A three-servo wrist handles orientation, and there are two end effectors: a geared claw with a silicone grip for beakers, and a rack-and-pinion syringe. For teleoperation, Dynamixel servos in the leader arm stream their joint angles to an Arduino, which commands the robot's motors.</p>
+      <p><b>How it did.</b> The finished arm reaches about 75&nbsp;cm and carries 1&nbsp;kg. As lead, I set the requirements and directed the actuator and drivetrain design across the team.</p>
+    </div>
+  </article>
+
+  <article class="proj" id="rocket">
+    <div class="media">
+      <figure>
+        <video src="media/rocket.mp4" poster="media/rocket.jpg" muted loop playsinline preload="metadata" aria-label="Simulated rocket launching, arcing over, and landing upright on its engine"></video>
+        <figcaption>2D simulation, written in C++.</figcaption>
+      </figure>
+    </div>
+    <div>
+      <p class="meta">Personal project</p>
+      <h3>A self-landing rocket in 2D</h3>
+      <p><b>What you're seeing.</b> The rocket launches, arcs over, then comes back down on its engine and touches down upright.</p>
+      <p><b>How it works.</b> I wrote the simulator from scratch in C++: 2D rigid-body dynamics with thrust vectoring, mass that drops as fuel burns, and stage separation. The landing uses three PID controllers, one each for throttle, thrust-vector angle, and attitude.</p>
+    </div>
+  </article>
+
+  <div class="other">
+    <h3>Also</h3>
+    <p><b>Robotics research intern, SysIDEA Lab, IIT Gandhinagar</b> (May – Jul 2024). I generalized a PPO reinforcement-learning policy for the LEAP robotic hand so it could rotate novel, irregular objects in hand.</p>
+  </div>
+</section>
+
+<style>
+#coursework{padding-top:clamp(56px,8vw,96px)}
+.cgroup{margin-bottom:clamp(28px,4vw,40px)}
+.cgroup h3{font-size:19px;margin:0 0 4px}
+.courses{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 clamp(20px,3vw,40px)}
+.courses li{border-top:1px solid var(--line);padding:14px 0 16px}
+.ctitle{font-weight:600;display:block}
+.ccode{font-size:13.5px;color:var(--mute);display:block;margin-top:2px}
+.ctopics{font-size:14.5px;color:var(--mute);margin:6px 0 0}
+.now{color:var(--ink)}
+</style>
+<section id="coursework" class="wrap" aria-labelledby="cw-h">
+  <h2 class="sec-title" id="cw-h">Coursework</h2>
+  <p class="sec-sub">Graduate-level courses, plus the two undergraduate courses most related to my work.</p>
+  <div class="cgroup">
+    <h3>Graduate</h3>
+    <ul class="courses" id="grad"></ul>
+  </div>
+  <div class="cgroup">
+    <h3>Undergraduate</h3>
+    <ul class="courses" id="ugrad"></ul>
+  </div>
+</section>
+
+<style>
+#contact{padding-top:clamp(40px,6vw,72px);padding-bottom:clamp(40px,6vw,72px)}
+.cbox{border-top:1px solid var(--line);padding-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px 40px}
+.cbox dt{font-size:13.5px;color:var(--mute)}
+.cbox dd{margin:2px 0 0;font-size:17px;overflow-wrap:anywhere}
+footer.wrap{padding-bottom:48px;font-size:13.5px;color:var(--mute)}
+</style>
+<section id="contact" class="wrap" aria-labelledby="ct-h">
+  <h2 class="sec-title" id="ct-h">Contact</h2>
+  <p class="sec-sub">Email is the best way to reach me.</p>
+  <dl class="cbox">
+    <div><dt>Email</dt><dd><a href="mailto:dharmik.p45@icloud.com">dharmik.p45@icloud.com</a></dd></div>
+    <div><dt>Lab</dt><dd>Control &amp; Robotics Lab, J. Mike Walker '66 Department of Mechanical Engineering, Texas A&amp;M</dd></div>
+    <div><dt>Location</dt><dd>College Station, TX</dd></div>
+    <div><dt>Resume</dt><dd><a href="resume.pdf">resume.pdf</a></dd></div>
+    <!-- Add more as needed, for example:
+    <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/YOUR-HANDLE">linkedin.com/in/YOUR-HANDLE</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/YOUR-HANDLE">github.com/YOUR-HANDLE</a></dd></div>
+    -->
+  </dl>
+</section>
+</main>
+<footer class="wrap">Dharmik Patel · Last updated December 2026</footer>
+
+<script>
+{
+  const grad=[
+    ['MEEN 700','Robotic Perception','Spring 2027',true,'IMU, GPS, and lidar sensing; sensor and error models; calibration; sensor fusion; Kalman, extended Kalman, and particle filters'],
+    ['MEEN 702','Adaptive Control of Mechanical Systems','Spring 2027',true,'Lyapunov stability; model-following control; disturbance-accommodating control; passive systems; direct adaptive control'],
+    ['MEEN 655','Design of Nonlinear Control Systems','Fall 2026',false,'Controller design for nonlinear and uncertain mechanical systems; Lyapunov stability; feedback linearization; sliding mode control; backstepping'],
+    ['MEEN 612','Mechanics of Robot Manipulators','Fall 2026',false,'Forward, inverse, and differential kinematics; path and motion planning; manipulator dynamics; PD/PID and computed-torque control; robust and adaptive control'],
+    ['MATH 614','Dynamical Systems','Fall 2026',false,'Discrete- and continuous-time dynamical systems; Poincaré maps; symbolic dynamics; chaos; attractors; fractals'],
+    ['MEEN 651','Control System Design','Spring 2026',false,'Frequency-domain SISO design; sensitivity reduction; Kalman filter; LQG/LTR; sampled-data systems; describing functions and relay control'],
+    ['ECEN 605','Linear Multivariable Systems','Fall 2025',false,'Classical and state-space control; pole placement; tracking and disturbance rejection; Nyquist criterion and stability margins; multivariable systems; the servomechanism problem; LQ optimal control']
+  ];
+  const ugrad=[
+    ['CSCE 452','Robotics and Spatial Intelligence','Fall 2025',false,'Configuration space; path planning and obstacle avoidance; potential fields; grasping and manipulation; planning under uncertainty'],
+    ['ECEN 420','Linear Control Systems','Spring 2025',false,'Modeling SISO systems; state-variable methods; frequency-domain analysis and design']
+  ];
+  const row=([code,title,term,now,topics])=>`<li><span class="ctitle">${title}</span><span class="ccode">${code} · ${term}${now?' · <span class="now">in progress</span>':''}</span><p class="ctopics">${topics}</p></li>`;
+  document.getElementById('grad').innerHTML=grad.map(row).join('');
+  document.getElementById('ugrad').innerHTML=ugrad.map(row).join('');
+
+  const bulb=document.getElementById('bulb');
+  const btns=[...document.querySelectorAll('.speed button')];
+  let rate=6;
+  const setRate=r=>{rate=r;bulb.defaultPlaybackRate=r;bulb.playbackRate=r;btns.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.rate===r)))};
+  btns.forEach(b=>b.addEventListener('click',()=>setRate(+b.dataset.rate)));
+  bulb.addEventListener('loadedmetadata',()=>setRate(rate));
+  bulb.addEventListener('play',()=>{if(bulb.playbackRate!==rate)bulb.playbackRate=rate});
+  setRate(6);
+
+  const vids=[...document.querySelectorAll('video')];
+  vids.forEach(v=>{if(!v.controls)v.addEventListener('click',()=>v.paused?v.play().catch(()=>{}):v.pause())});
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still){vids.forEach(v=>v.controls=true)}
+  else if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){v.play().catch(()=>{v.controls=true})}else v.pause()}},{threshold:.3});
+    vids.forEach(v=>io.observe(v));
+  }
+}
+</script>
+</body>
+</html>
