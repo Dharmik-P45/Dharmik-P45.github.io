@@ -72,8 +72,8 @@ p{margin:0 0 .85em}
   <div>
     <h1>Dharmik Patel</h1>
     <p class="role">M.S. student, Mechanical Engineering · Texas A&amp;M University</p>
-    <p class="intro">I'm a thesis-track master's student (expected May 2028) in the Control &amp; Robotics Lab, advised by Dr.&nbsp;Minghui Zheng. My research so far has been on contact-rich manipulation: a force-aware bimanual VLA policy for two Franka arms over summer 2026, and now a video world model that also predicts contact force. My undergraduate soft-gripper project, ANGEL, is submitted for publication.</p>
-    <p class="edu"><b>Previously:</b> B.S. Computer Engineering, Texas A&amp;M University, 2026, cum laude</p>
+    <p class="intro">I'm a thesis-track master's student (expected May 2028) in the Control &amp; Robotics Lab, advised by Dr.&nbsp;Minghui Zheng. My research so far has been on contact-rich manipulation: a force-aware bimanual VLA policy for two Franka arms over summer 2026, and currently a video world model that also predicts contact force. My undergraduate soft-gripper project, ANGEL, is submitted for publication.</p>
+    <p class="edu"><b>Previous Education:</b> B.S. Computer Engineering, Texas A&amp;M University, 2026, cum laude</p>
     <p class="lab">Interests</p>
     <ul class="interests">
       <li>Contact-rich manipulation and force-aware robot learning</li>
@@ -122,7 +122,7 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
 <main>
 <section id="research" class="wrap" aria-labelledby="research-h">
   <h2 class="sec-title" id="research-h">Research and projects</h2>
-  <p class="sec-sub" style="margin-bottom:0">Each clip is next to an explanation of what's in it and how it was done.</p>
+  
 
   <div class="grp"><h3>Graduate research</h3><span>M.S., Texas A&amp;M · 2026 – present</span></div>
 
@@ -134,10 +134,10 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
           <span>Speed</span>
           <button type="button" data-rate="1" aria-pressed="false">1×</button>
           <button type="button" data-rate="2" aria-pressed="false">2×</button>
-          <button type="button" data-rate="4" aria-pressed="false">4×</button>
-          <button type="button" data-rate="6" aria-pressed="true">6×</button>
+          <button type="button" data-rate="4" aria-pressed="true">4×</button>
+          <button type="button" data-rate="6" aria-pressed="false">6×</button>
         </div>
-        <figcaption>The full run is about 2.5 minutes at 1×. It starts at 6×.</figcaption>
+        <figcaption>The full run is about 2.5 minutes.</figcaption>
       </figure>
     </div>
     <div>
@@ -208,7 +208,7 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
     <div class="media">
       <figure>
         <video src="media/leap_hand.mp4" poster="media/leap_hand.jpg" muted autoplay loop playsinline preload="metadata" aria-label="Simulated LEAP Hand rotating an irregular object in its palm"></video>
-        <figcaption>Isaac Gym simulation, recorded from a monitor.</figcaption>
+        <figcaption>Isaac Gym simulation.</figcaption>
       </figure>
     </div>
     <div>
@@ -216,7 +216,7 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
       <h3>In-hand rotation of irregular objects with the LEAP Hand</h3>
       <p><b>What you're seeing.</b> A simulated LEAP Hand in Isaac Gym rotating an irregular object in its palm.</p>
       <p><b>What I did.</b> I generalized a PPO reinforcement-learning policy for in-hand rotation so it could rotate novel, irregular objects.</p>
-      <p><b>Results.</b> In simulation, the policy keeps irregular objects like this one rotating in hand, as the clip shows.</p>
+      <p><b>Results.</b> In simulation, the policy keeps irregular objects like this one rotating in hand without dropping.</p>
     </div>
   </article>
 
