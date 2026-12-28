@@ -148,7 +148,7 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
       <p class="meta">BIS-VLA · Control &amp; Robotics Lab · Jun – Sep 2026</p>
       <h3>Screwing in a lightbulb with two arms and a force-aware VLA</h3>
       <p><b>What you're seeing.</b> Two Franka arms screw in a lightbulb. The left arm picks up the socket and holds it steady. The right arm picks up the bulb, lines it up, and screws it in, and then the left arm sets the completed fixture down.</p>
-      <p><b>What I did.</b> I gave a VLA model force information from both arms. Each arm's force history is encoded and conditions the π0.5 VLA, so the forces felt by the arms can change their actions. This allowed the arms to know when to stop screwing the lightbulb, as the screwing resistance changes closer to completion. To collect the training data, I used a bimanual force-feedback teleoperation system and recorded about 100 demonstrations of this task.</p>
+      <p><b>What I did.</b> I gave a VLA model force information from both arms. Each arm's force history is encoded and used to condition the π0.5 VLA, so what the arms feel can change how they act. Force gives the arms a cue for when to stop turning, and my force-aware model stopped prematurely half as often as the baseline. To collect the training data, I used a bimanual force-feedback teleoperation system and recorded about 100 demonstrations of this task.</p>
       <p><b>Results.</b> Across 30 real-robot trials, success rose from 3.3% with the π0.5 baseline to <span class="stat">23.3%</span>.</p>
     </div>
   </article>
