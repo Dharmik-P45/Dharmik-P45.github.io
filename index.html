@@ -147,8 +147,8 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
     <div>
       <p class="meta">BIS-VLA · Control &amp; Robotics Lab · Jun – Sep 2026</p>
       <h3>Screwing in a lightbulb with two arms and a force-aware VLA</h3>
-      <p><b>What you're seeing.</b> Two Franka arms screw in a lightbulb. The left arm picks up the socket and holds it steady. The right arm picks up the bulb, lines it up, and screws it in by repeatedly gripping, twisting, and regripping, and then the left arm sets the lamp down.</p>
-      <p><b>What I did.</b> I gave a VLA model force information from both arms. Each arm's force history is encoded, and those encodings condition π0.5, so what the arms feel can change how they act. To collect the training data, I used a bimanual force-feedback teleoperation system and recorded about 100 demonstrations of this task.</p>
+      <p><b>What you're seeing.</b> Two Franka arms screw in a lightbulb. The left arm picks up the socket and holds it steady. The right arm picks up the bulb, lines it up, and screws it in, and then the left arm sets the completed fixture down.</p>
+      <p><b>What I did.</b> I gave a VLA model force information from both arms. Each arm's force history is encoded and conditions the π0.5 VLA, so the forces felt by the arms can change their actions. This allowed the arms to know when to stop screwing the lightbulb, as the screwing resistance changes closer to completion. To collect the training data, I used a bimanual force-feedback teleoperation system and recorded about 100 demonstrations of this task.</p>
       <p><b>Results.</b> Across 30 real-robot trials, success rose from 3.3% with the π0.5 baseline to <span class="stat">23.3%</span>.</p>
     </div>
   </article>
@@ -163,8 +163,8 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
     <div>
       <p class="meta">Control &amp; Robotics Lab · Oct 2026 – present</p>
       <h3>A video world model that also predicts contact force</h3>
-      <p><b>What you're seeing.</b> A Franka arm pushes a small box against a larger one to tip it onto its edge. The top half is the real recording. The bottom half is predicted by the original Ctrl-World model, the baseline I'm building on, from the first frames and the robot's planned actions. I don't have a predicted clip from my force-aware version yet.</p>
-      <p><b>What I'm doing.</b> Video alone can't show how hard a robot is pushing, so I'm extending Ctrl-World to also generate future force/torque and pose, as extra tokens in the same diffusion process as the video. I'm running a factorial study over dozens of training runs to work out how those tokens should interact with the video.</p>
+      <p><b>What you're seeing.</b> A Franka arm pushes a small foam box against a wall to flip it onto its top surface. The top video is the real demonstration. The bottom half is predicted by the original Ctrl-World model, the baseline I'm building on, using the first few frames and the robot's planned actions.</p>
+      <p><b>What I'm doing.</b> Video alone can't show how hard a robot is pushing, so I'm extending Ctrl-World to also generate future force/torque and pose, as extra tokens in the same diffusion process as the video. I'm running a study over dozens of training runs to determine how those tokens should interact with the video.</p>
       <p><b>Results so far.</b> On a 104-episode real-robot dataset, the best model predicts force to <span class="stat">1.7&nbsp;N</span> RMSE and torque to 0.36&nbsp;N·m, with slightly better video quality than a vision-only model.</p>
     </div>
   </article>
@@ -181,8 +181,8 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
     <div>
       <p class="meta">Control &amp; Robotics Lab · May 2025 – Mar 2026 · first author</p>
       <h3>ANGEL: a soft gripper that closes like a drawstring bag</h3>
-      <p><b>What you're seeing.</b> The gripper, mounted on a Franka arm, lines up under an artificial strawberry, closes around it, and pulls down to pick it.</p>
-      <p><b>What I did.</b> I designed a gripper with two 3D-printed TPU pockets laced with steel cables. Motors pull the cables to cinch the pockets around the fruit like a drawstring bag, spreading the pressure over its surface. There are no tactile sensors: the motors run in current control, turning until the fruit pushes back and then holding a steady grip whose strength can be tuned.</p>
+      <p><b>What you're seeing.</b> The gripper, mounted on a Franka arm, lines up under an artificial strawberry, grips around it, and pulls down to pick it.</p>
+      <p><b>What I did.</b> I designed a novel soft gripper with two 3D-printed TPU pockets, with steel cables routed through. Motors pull the cables to cinch the pockets around the fruit like a drawstring bag, spreading the pressure over its surface. There are no tactile sensors: the motors run in current control, turning until the fruit pushes back and then holding a steady grip whose strength can be tuned.</p>
       <p><b>Results.</b> In tomato harvesting tests, no fruit was damaged at harvest and fewer than 9% showed minor bruising after five days. Actuation drew at most 0.1&nbsp;W.</p>
       <p class="more"><a href="https://arxiv.org/abs/2510.18127">Paper on arXiv (2510.18127)</a> · submitted for publication at IEEE/ASME AIM 2027</p>
     </div>
@@ -196,13 +196,13 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
       </figure>
       <figure class="poster">
         <a href="media/larm_poster.jpg" target="_blank" rel="noopener"><img src="media/larm_poster.jpg" alt="LARM project poster: background, goals, joints and links, end effectors, electrical design, and teleoperation" loading="lazy" width="2400" height="1800"></a>
-        <figcaption>Project poster. Open it full size for the details.</figcaption>
+        <figcaption>Project poster. Open full size for the details.</figcaption>
       </figure>
     </div>
     <div>
       <p class="meta">Project lead, 14-person student team · TURTLE Lab, Texas A&amp;M · Sep 2024 – May 2026</p>
       <h3>LARM: Lab-Assisting Robotic Manipulator</h3>
-      <p><b>What you're seeing.</b> I'm teleoperating the arm with a small, kinematically matched leader arm. The full-size arm follows and picks up a 3D-printed beaker.</p>
+      <p><b>What you're seeing.</b> Teleoperation with a small, kinematically matched leader arm. The full-size arm follows and picks up a 3D-printed beaker.</p>
       <p><b>What I did.</b> I led a 14-person team building a low-cost 6-DOF arm for wet-lab work, and oversaw the actuator and drivetrain design: closed-loop stepper motors with a belt-driven elbow, a three-servo wrist, and claw and syringe end effectors. For teleoperation, the leader arm's servo angles are transmitted through an Arduino to the robot's motors.</p>
       <p><b>Results.</b> The finished arm reaches about 75&nbsp;cm and carries 1&nbsp;kg, beating our 60&nbsp;cm reach target at the full payload.</p>
     </div>
@@ -218,8 +218,8 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
     <div>
       <p class="meta">Personal project</p>
       <h3>A self-landing rocket in 2D</h3>
-      <p><b>What you're seeing.</b> A simulated rocket launches, arcs over, and lands upright on its engine.</p>
-      <p><b>What I did.</b> I wrote a 2D rocket simulator in C++ with thrust vectoring, fuel burn, and stage separation. I then landed the rocket with three PID loops, one each for throttle, thrust-vector angle, and attitude.</p>
+      <p><b>What you're seeing.</b> A simulated rocket launches, arcs over, and lands upright on its engine. The launch is manual, while the re-orienting & landing are fully autonomous.</p>
+      <p><b>What I did.</b> I wrote a 2D rocket simulator in C++ & Box2D featuring thrust vectoring, fuel burn, and stage separation. I then landed the rocket with three PID loops, one each for throttle, thrust-vector angle, and attitude.</p>
       <p><b>Results.</b> The controllers bring the rocket back from a full ascent to an upright touchdown, as the clip shows.</p>
     </div>
   </article>
@@ -243,7 +243,7 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
 </style>
 <section id="coursework" class="wrap" aria-labelledby="cw-h">
   <h2 class="sec-title" id="cw-h">Coursework</h2>
-  <p class="sec-sub">Graduate-level courses, plus the two undergraduate courses most related to my work.</p>
+  <p class="sec-sub">Relevant Graduate-level courses, plus the two undergraduate courses most related to my work.</p>
   <div class="cgroup">
     <h3>Graduate</h3>
     <ul class="courses" id="grad"></ul>
