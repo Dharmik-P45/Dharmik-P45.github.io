@@ -62,7 +62,7 @@ p{margin:0 0 .85em}
 <nav class="bar" aria-label="Site">
   <div class="wrap">
     <a class="brand" href="#top">Dharmik Patel</a>
-    <div class="navlinks"><a href="#research">Research</a><a href="#coursework">Coursework</a><a href="#contact">Contact</a><a class="cv" href="resume.pdf">CV</a></div>
+    <div class="navlinks"><a href="#research">Research</a><a href="#coursework">Coursework</a><a href="#contact">Contact</a><a class="cv" href="resume.pdf">Resume</a></div>
   </div>
 </nav>
 
@@ -87,8 +87,8 @@ p{margin:0 0 .85em}
       <div class="ci"><small>School location</small><span>College Station, TX</span></div>
       <div class="ci"><small>Home location</small><span>Houston, TX</span></div>
       <div class="btns">
-        <!-- CV: put the PDF next to this file as resume.pdf, or change the href here and in the bar and contact section. -->
-        <a class="cvbtn" href="resume.pdf">CV</a>
+        <!-- Resume: put the PDF next to this file as resume.pdf, or change the href here and in the bar and contact section. -->
+        <a class="cvbtn" href="resume.pdf">Resume</a>
         <a href="https://arxiv.org/abs/2510.18127">ANGEL paper</a>
       </div>
     </div>
@@ -107,7 +107,6 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
 .meta{font-size:14px;color:var(--mute);margin:0 0 8px}
 .proj h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:16px}
 .proj b{font-weight:600}
-.stat{background:var(--hi);color:#111;padding:0 .2em}
 .more{font-size:15px;margin-top:4px}
 .speed{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--mute)}
 .speed button{font:inherit;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--line);min-width:52px;min-height:44px;padding:0 12px;cursor:pointer}
@@ -118,9 +117,6 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
 .grp h3{font-size:clamp(20px,2.4vw,24px);margin:0}
 .grp span{font-size:14px;color:var(--mute)}
 .grp + .proj{border-top:0;padding-top:clamp(18px,3vw,28px)}
-.other{border-top:1px solid var(--line);padding:clamp(24px,4vw,40px) 0 0}
-.other h3{font-size:20px;margin-bottom:8px}
-.other p{max-width:72ch}
 @media(max-width:820px){.proj{grid-template-columns:minmax(0,1fr)}.media.narrow{max-width:380px}}
 </style>
 <main>
@@ -133,7 +129,7 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
   <article class="proj" id="bis-vla">
     <div class="media">
       <figure>
-        <video id="bulb" src="media/lightbulb.mp4" poster="media/lightbulb.jpg" muted loop playsinline controls preload="metadata" aria-label="Two robot arms pick up a lamp socket and a bulb and screw the bulb in"></video>
+        <video id="bulb" src="media/lightbulb.mp4" poster="media/lightbulb.jpg" muted autoplay loop playsinline controls preload="auto" aria-label="Two robot arms pick up a lamp socket and a bulb and screw the bulb in"></video>
         <div class="speed" role="group" aria-label="Playback speed">
           <span>Speed</span>
           <button type="button" data-rate="1" aria-pressed="false">1×</button>
@@ -149,14 +145,14 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
       <h3>Screwing in a lightbulb with two arms and a force-aware VLA</h3>
       <p><b>What you're seeing.</b> Two Franka arms screw in a lightbulb. The left arm picks up the socket and holds it steady. The right arm picks up the bulb, lines it up, and screws it in, and then the left arm sets the completed fixture down.</p>
       <p><b>What I did.</b> I gave a VLA model force information from both arms. Each arm's force history is encoded and used to condition the π0.5 VLA, so what the arms feel can change how they act. Force gives the arms a cue for when to stop turning, and my force-aware model stopped prematurely half as often as the baseline. To collect the training data, I used a bimanual force-feedback teleoperation system and recorded about 100 demonstrations of this task.</p>
-      <p><b>Results.</b> Across 30 real-robot trials, success rose from 3.3% with the π0.5 baseline to <span class="stat">23.3%</span>.</p>
+      <p><b>Results.</b> Across 30 real-robot trials, success rose from 3.3% with the π0.5 baseline to 23.3%.</p>
     </div>
   </article>
 
   <article class="proj" id="world-model">
     <div class="media narrow">
       <figure>
-        <video src="media/world_model.mp4" poster="media/world_model.jpg" muted loop playsinline preload="metadata" aria-label="Real robot episode on top, model-generated frames of the same episode below"></video>
+        <video src="media/world_model.mp4" poster="media/world_model.jpg" muted autoplay loop playsinline preload="metadata" aria-label="Real robot episode on top, model-generated frames of the same episode below"></video>
         <figcaption>Top: real camera. Bottom: baseline Ctrl-World prediction from the same actions.</figcaption>
       </figure>
     </div>
@@ -165,7 +161,7 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
       <h3>A video world model that also predicts contact force</h3>
       <p><b>What you're seeing.</b> A Franka arm pushes a small foam box against a wall to flip it onto its top surface. The top video is the real demonstration. The bottom half is predicted by the original Ctrl-World model, the baseline I'm building on, using the first few frames and the robot's planned actions.</p>
       <p><b>What I'm doing.</b> Video alone can't show how hard a robot is pushing, so I'm extending Ctrl-World to also generate future force/torque and pose, as extra tokens in the same diffusion process as the video. I'm running a study over dozens of training runs to determine how those tokens should interact with the video.</p>
-      <p><b>Results so far.</b> On a 104-episode real-robot dataset, the best model predicts force to <span class="stat">1.7&nbsp;N</span> RMSE and torque to 0.36&nbsp;N·m, with slightly better video quality than a vision-only model.</p>
+      <p><b>Results so far.</b> On a 104-episode real-robot dataset, the best model predicts force to 1.7&nbsp;N RMSE and torque to 0.36&nbsp;N·m, with slightly better video quality than a vision-only model.</p>
     </div>
   </article>
 
@@ -174,7 +170,7 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
   <article class="proj" id="angel">
     <div class="media">
       <figure>
-        <video src="media/angel.mp4" poster="media/angel.jpg" muted loop playsinline preload="metadata" aria-label="Soft gripper on a robot arm aligning with, grasping and detaching an artificial strawberry"></video>
+        <video src="media/angel.mp4" poster="media/angel.jpg" muted autoplay loop playsinline preload="metadata" aria-label="Soft gripper on a robot arm aligning with, grasping and detaching an artificial strawberry"></video>
         <figcaption>Align, grasp, retract. The inset shows the grasp up close.</figcaption>
       </figure>
     </div>
@@ -191,7 +187,7 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
   <article class="proj" id="lab-arm">
     <div class="media">
       <figure>
-        <video src="media/lab_arm.mp4" poster="media/lab_arm.jpg" muted loop playsinline preload="metadata" aria-label="Student teleoperating a robot arm through a small leader arm to pick up and pour from a beaker"></video>
+        <video src="media/lab_arm.mp4" poster="media/lab_arm.jpg" muted autoplay loop playsinline preload="metadata" aria-label="Student teleoperating a robot arm through a small leader arm to pick up and pour from a beaker"></video>
         <figcaption>Teleoperated beaker pickup.</figcaption>
       </figure>
       <figure class="poster">
@@ -208,10 +204,26 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
     </div>
   </article>
 
+  <article class="proj" id="leap-hand">
+    <div class="media">
+      <figure>
+        <video src="media/leap_hand.mp4" poster="media/leap_hand.jpg" muted autoplay loop playsinline preload="metadata" aria-label="Simulated LEAP Hand rotating an irregular object in its palm"></video>
+        <figcaption>Isaac Gym simulation, recorded from a monitor.</figcaption>
+      </figure>
+    </div>
+    <div>
+      <p class="meta">Research intern · SysIDEA Lab, IIT Gandhinagar · May – Jul 2024</p>
+      <h3>In-hand rotation of irregular objects with the LEAP Hand</h3>
+      <p><b>What you're seeing.</b> A simulated LEAP Hand in Isaac Gym rotating an irregular object in its palm.</p>
+      <p><b>What I did.</b> I generalized a PPO reinforcement-learning policy for in-hand rotation so it could rotate novel, irregular objects.</p>
+      <p><b>Results.</b> In simulation, the policy keeps irregular objects like this one rotating in hand, as the clip shows.</p>
+    </div>
+  </article>
+
   <article class="proj" id="rocket">
     <div class="media">
       <figure>
-        <video src="media/rocket.mp4" poster="media/rocket.jpg" muted loop playsinline preload="metadata" aria-label="Simulated rocket launching, arcing over, and landing upright on its engine"></video>
+        <video src="media/rocket.mp4" poster="media/rocket.jpg" muted autoplay loop playsinline preload="metadata" aria-label="Simulated rocket launching, arcing over, and landing upright on its engine"></video>
         <figcaption>2D simulation, written in C++.</figcaption>
       </figure>
     </div>
@@ -224,10 +236,6 @@ figcaption{font-size:13.5px;color:var(--mute);padding-top:8px;max-width:60ch}
     </div>
   </article>
 
-  <div class="other">
-    <h3>Summer research internship</h3>
-    <p><b>Robotics research intern, SysIDEA Lab, IIT Gandhinagar</b> (May – Jul 2024). I generalized a PPO reinforcement-learning policy for the LEAP robotic hand so it could rotate novel, irregular objects in hand.</p>
-  </div>
 </section>
 
 <style>
@@ -270,7 +278,7 @@ footer.wrap{padding-bottom:48px;font-size:13.5px;color:var(--mute)}
     <div><dt>Lab</dt><dd>Control &amp; Robotics Lab, J. Mike Walker '66 Department of Mechanical Engineering, Texas A&amp;M</dd></div>
     <div><dt>School location</dt><dd>College Station, TX</dd></div>
     <div><dt>Home location</dt><dd>Houston, TX</dd></div>
-    <div><dt>CV</dt><dd><a href="resume.pdf">Download CV (PDF)</a></dd></div>
+    <div><dt>Resume</dt><dd><a href="resume.pdf">Download resume (PDF)</a></dd></div>
     <!-- Add more as needed, for example:
     <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/YOUR-HANDLE">linkedin.com/in/YOUR-HANDLE</a></dd></div>
     <div><dt>GitHub</dt><dd><a href="https://github.com/YOUR-HANDLE">github.com/YOUR-HANDLE</a></dd></div>
@@ -300,26 +308,29 @@ footer.wrap{padding-bottom:48px;font-size:13.5px;color:var(--mute)}
   const copyText=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}};
   document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{if(await copyText(b.dataset.copy)){b.classList.add('done');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('done'),1600)}}));
   const pic=document.getElementById('portrait');
-  const noPic=()=>pic.remove();
-  if(pic.complete&&pic.naturalWidth===0)noPic();else pic.addEventListener('error',noPic);
+  if(pic){const noPic=()=>pic.remove();if(pic.complete&&pic.naturalWidth===0)noPic();else pic.addEventListener('error',noPic)}
 
-  const bulb=document.getElementById('bulb');
-  const btns=[...document.querySelectorAll('.speed button')];
-  let rate=6;
-  const setRate=r=>{rate=r;bulb.defaultPlaybackRate=r;bulb.playbackRate=r;btns.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.rate===r)))};
-  btns.forEach(b=>b.addEventListener('click',()=>setRate(+b.dataset.rate)));
-  bulb.addEventListener('loadedmetadata',()=>setRate(rate));
-  bulb.addEventListener('play',()=>{if(bulb.playbackRate!==rate)bulb.playbackRate=rate});
-  setRate(6);
+  try{
+    const bulb=document.getElementById('bulb');
+    const btns=[...document.querySelectorAll('.speed button')];
+    let rate=6;
+    const apply=()=>{if(bulb.playbackRate!==rate)bulb.playbackRate=rate};
+    const setRate=r=>{rate=r;bulb.defaultPlaybackRate=r;bulb.playbackRate=r;btns.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.rate===r)))};
+    btns.forEach(b=>b.addEventListener('click',()=>{setRate(+b.dataset.rate);if(bulb.paused)bulb.play().catch(()=>{})}));
+    ['loadedmetadata','loadeddata','canplay','play','playing','seeked'].forEach(ev=>bulb.addEventListener(ev,apply));
+    setRate(6);
+  }catch(e){console.error(e)}
 
-  const vids=[...document.querySelectorAll('video')];
-  vids.forEach(v=>{if(!v.controls)v.addEventListener('click',()=>v.paused?v.play().catch(()=>{}):v.pause())});
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(still){vids.forEach(v=>v.controls=true)}
-  else if('IntersectionObserver' in window){
-    const io=new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(e.isIntersecting){v.play().catch(()=>{v.controls=true})}else v.pause()}},{threshold:.3});
-    vids.forEach(v=>io.observe(v));
-  }
+  try{
+    const vids=[...document.querySelectorAll('video')];
+    const tryPlay=v=>{v.muted=true;const p=v.play();if(p)p.catch(()=>{v.addEventListener('canplay',()=>v.play().catch(()=>{}),{once:true})})};
+    vids.forEach(v=>{v.muted=true;if(!v.controls)v.addEventListener('click',()=>v.paused?tryPlay(v):v.pause())});
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){vids.forEach(v=>{v.pause();v.controls=true})}
+    else if('IntersectionObserver' in window){
+      const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting)tryPlay(e.target);else e.target.pause()}},{threshold:.15});
+      vids.forEach(v=>io.observe(v));
+    } else vids.forEach(tryPlay);
+  }catch(e){console.error(e)}
 }
 </script>
 </body>
